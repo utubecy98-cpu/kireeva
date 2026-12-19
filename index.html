@@ -53,8 +53,8 @@ box-shadow:0 1px 2px rgba(42,37,33,.06),0 4px 10px -4px rgba(169,138,95,.3),0 12
 .brand{display:flex;flex-direction:column;line-height:1.25;white-space:nowrap}
 .brand b{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em}
 .brand i{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.menu{display:flex;gap:30px}
-.menu a{font-size:13.5px;color:var(--ink2);position:relative;padding:4px 0}
+.menu{display:flex;gap:26px}
+.menu a{font-size:13.5px;color:var(--ink2);position:relative;padding:4px 0;white-space:nowrap}
 .menu a::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .menu a:hover::after{transform:scaleX(1);transform-origin:left}
 .hd__r{display:flex;align-items:center;gap:12px}
@@ -193,6 +193,8 @@ box-shadow:0 1px 2px rgba(42,37,33,.06),0 4px 10px -4px rgba(169,138,95,.3),0 12
 
 .metro{display:flex;align-items:center;gap:9px;margin-top:5px;font-size:14.5px;color:var(--ink2)}
 .metro i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#241F1B;background:var(--champ);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px -2px rgba(169,138,95,.5)}
+.lk{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 34px}.lk .link{margin:0}
+.dlg__a{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.dlg__a .btn{margin-top:0}
 /* modal */
 dialog{width:min(560px,calc(100% - 32px));padding:34px;border:1px solid rgba(194,164,123,.35);border-radius:24px;background:var(--ivory);color:var(--ink);box-shadow:var(--sh-lg)}
 dialog::backdrop{background:rgba(30,26,22,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -202,8 +204,8 @@ dialog .btn{margin-top:22px}
 dialog{max-height:calc(100vh - 48px);overflow-y:auto}
 dialog p{font-size:14.5px;line-height:1.65;margin-bottom:12px}
 
-@media(max-width:1000px){.menu{gap:20px}.tg span{display:none}}
-@media(max-width:860px){.menu,.hd__r .btn{display:none}.burger{display:block}}
+@media(max-width:1180px){.menu{gap:22px}.tg span{display:none}}
+@media(max-width:1000px){.menu,.hd__r .btn{display:none}.burger{display:block}}
 @media(max-width:768px){
 .g2,.svc,.ap,.bag,.rev,.band{grid-template-columns:1fr}
 .hero{padding:112px 0 48px}.hero .ph,.rq .ph{margin:0 auto}.about .ph{margin:0 auto}
@@ -227,14 +229,14 @@ dialog p{font-size:14.5px;line-height:1.65;margin-bottom:12px}
 
 <header class="hd" id="hd"><div class="c hd__in">
   <a href="#top" class="brand"><b>Доктор Е. Киреева</b><i>Косметолог · ЧЛХ</i></a>
-  <nav class="menu" aria-label="Основное меню"><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#results">Результаты</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
+  <nav class="menu" aria-label="Основное меню"><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#results">Результаты</a><a href="#faq">Вопросы</a><a href="#teach" class="js-teach" title="Обучение по ботулинотерапии">Обучение</a><a href="#contact">Контакты</a></nav>
   <div class="hd__r">
     <a class="tg" href="https://t.me/Lisa_cos" target="_blank" rel="noopener" aria-label="Telegram @Lisa_cos"><svg class="ic"><use href="#tg"/></svg><span>@Lisa_cos</span></a>
     <a href="#contact" class="btn btn--sm">Получить консультацию</a>
     <button class="burger" id="bg" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
   </div>
 </div></header>
-<div class="mm" id="mm"><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#results">Результаты</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><a href="#contact" class="btn" style="margin-top:8px">Получить консультацию</a></div>
+<div class="mm" id="mm"><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#results">Результаты</a><a href="#faq">Вопросы</a><a href="#teach" class="js-teach">Обучение по ботулинотерапии</a><a href="#contact">Контакты</a><a href="#contact" class="btn" style="margin-top:8px">Получить консультацию</a></div>
 
 <main id="top">
 <section class="hero"><div class="c g2">
@@ -288,7 +290,7 @@ dialog p{font-size:14.5px;line-height:1.65;margin-bottom:12px}
     <p>Здравствуйте! Меня зовут Елизавета Киреева, я врач-косметолог и челюстно-лицевой хирург.</p>
     <p>Я пришла в эстетическую медицину из хирургии, поэтому смотрю на лицо как на сложную анатомическую систему. Для меня красота — это здоровая кожа, гармоничные пропорции и ваша узнаваемость.</p>
     <p>Каждому пациенту я честно говорю, что стоит делать, а что лучше не трогать.</p>
-    <button class="link" id="eduBtn">Узнать о квалификации</button>
+    <div class="lk"><button class="link" id="eduBtn">Узнать о квалификации</button><button class="link js-teach" type="button">Обучение по ботулинотерапии</button></div>
     <div class="stats">
       <div><b>12+</b><span>лет в медицине</span></div>
       <div><b>3 000+</b><span>процедур</span></div>
@@ -392,6 +394,16 @@ dialog p{font-size:14.5px;line-height:1.65;margin-bottom:12px}
   <button class="btn btn--sm" id="privX">Закрыть</button>
 </dialog>
 
+<dialog id="teach">
+  <h3>Обучение по ботулинотерапии</h3>
+  <ul>
+    <li><b>Для кого</b><span>Врачи с высшим медобразованием</span></li>
+    <li><b>Программа</b><span>Анатомия, разметка, дозировки, постановка руки на моделях</span></li>
+    <li><b>Закрытый Telegram-канал</b><span>Онлайн-обучение, доступ к материалам и разборам в удобное время</span></li>
+  </ul>
+  <div class="dlg__a"><a class="btn btn--sm" href="https://t.me/Lisa_cos?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%B1%D0%BE%D1%82%D1%83%D0%BB%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D1%80%D0%B0%D0%BF%D0%B8%D0%B8." target="_blank" rel="noopener">Записаться на обучение</a><button class="btn btn--sm btn--line" id="teachX" type="button">Закрыть</button></div>
+</dialog>
+
 <script>
 (function(){
   var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
@@ -484,6 +496,10 @@ dialog p{font-size:14.5px;line-height:1.65;margin-bottom:12px}
   $('#privBtn').addEventListener('click',function(e){e.preventDefault();pd.showModal?pd.showModal():pd.setAttribute('open','')});
   $('#privX').onclick=function(){pd.close?pd.close():pd.removeAttribute('open')};
   pd.addEventListener('click',function(e){var r=pd.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pd.close()});
+  var td=$('#teach');
+  $$('.js-teach').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tg(false);td.showModal?td.showModal():td.setAttribute('open','')})});
+  $('#teachX').onclick=function(){td.close?td.close():td.removeAttribute('open')};
+  td.addEventListener('click',function(e){var r=td.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)td.close()});
 
 })();
 </script>
